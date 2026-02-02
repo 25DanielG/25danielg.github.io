@@ -9,7 +9,122 @@
 </head>
 
 <body>
-    
+    <main class="wrap">
+        <header class="fade-in">
+            <h1 class="name">Daniel Gergov</h1>
+            <p class="intro">I like programming anything, hiking, photography, and going to the gym</p>
+        </header>
+
+        <h2 class="section-title fade-in delay">Projects</h2>
+
+        <section class="grid fade-in delay2" aria-label="Projects">
+            <!-- Project Card -->
+            <article class="card" id="proj-gt">
+                <button class="card-btn" type="button" aria-expanded="false" aria-controls="proj-gt-details">
+                    <div>
+                        <h3 class="card-title">GT Movie Store</h3>
+                        <p class="card-desc">
+                            A movie website that allows students to purchase, view, and review popular movies.
+                        </p>
+
+                        <div class="pill-row" aria-label="Tech tags">
+                            <span class="pill">Python</span>
+                            <span class="pill">Django</span>
+                            <span class="pill">HTML</span>
+                            <span class="pill">CSS</span>
+                        </div>
+                    </div>
+
+                    <div class="right">
+                        <a class="link" href="https://github.com/25DanielG/gt-moviestore/" target="_blank"
+                            rel="noreferrer">
+                            GitHub
+                        </a>
+
+                        <div class="chev" aria-hidden="true" title="Expand">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+                </button>
+
+                <div class="expand" id="proj-gt-details" role="region" aria-label="GT Movie Store details">
+                    <div class="expand-inner">
+                        <div class="process">
+                            <div class="step">
+                                <h4>Features</h4>
+                                <p>
+                                    The app includes user authentication, move browsing with search, movie details, a cart system, ordering, and a review system.
+                                    The site includes a hoomepage and an about page to describe the project.
+                                    Users can browse the site, add movies to their cart, and leave reviews on movies.
+                                    Users who see inappropriate reviews have the option to report them for admin review.
+                                    Admins can track reported reviews, manage movies, manage users, and view orders.
+                                </p>
+                            </div>
+
+                            <div class="step">
+                                <h4>My build process</h4>
+                                <p>
+                                    I started by setting up the Django project and splitting features into apps (accounts, movies, cart), then began to develop the functionality feature by feature, testing along the way and fixing bugs.
+                                    After making each feature's backend and frontend, I moved onto styling, adding finishing touches to the UI.
+                                    I ran into naming issues and /static/ issues while deploying the site, which required some refactoring and debugging to fix.
+                                    When running into issues, I researched solutions online and read through documentation to find answers.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="video-box">
+                            <h4>Demo</h4>
+                            <video controls preload="metadata">
+                                <source src="gtmovies-demo.mp4" type="video/mp4"/>
+                                Browser does not support video tag.
+                            </video>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <footer>
+            <span>&#169; <span id="y"></span> Daniel Gergov</span>
+        </footer>
+    </main>
+
+    <script>
+        // footer
+        document.getElementById("y").textContent = new Date().getFullYear();
+
+        // card hover spotlight
+        const cards = document.querySelectorAll(".card");
+        cards.forEach(card => {
+            card.addEventListener("mousemove", (e) => {
+                const r = card.getBoundingClientRect();
+                const mx = ((e.clientX - r.left) / r.width) * 100;
+                const my = ((e.clientY - r.top) / r.height) * 100;
+                card.style.setProperty("--mx", mx + "%");
+                card.style.setProperty("--my", my + "%");
+            });
+        });
+
+        // expand + collapse
+        const projectCard = document.getElementById("proj-gt");
+        const btn = projectCard.querySelector(".card-btn");
+        const detailsId = btn.getAttribute("aria-controls");
+        const details = document.getElementById(detailsId);
+
+        btn.addEventListener("click", () => {
+            const isOpen = projectCard.classList.toggle("is-open");
+            btn.setAttribute("aria-expanded", String(isOpen));
+
+            if (isOpen) {
+                requestAnimationFrame(() => {
+                    details.scrollIntoView({ behavior: "smooth", block: "start" });
+                });
+            }
+        });
+    </script>
 </body>
 
 </html>
